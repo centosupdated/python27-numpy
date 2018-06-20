@@ -6,7 +6,7 @@
 
 Name:           %{?scl_prefix}numpy
 Version:        1.7.1
-Release:        10%{?dist}
+Release:        11%{?dist}
 Epoch:          1
 Summary:        A fast multidimensional array facility for Python
 
@@ -17,6 +17,7 @@ URL:            http://www.numpy.org/
 Source0:        http://downloads.sourceforge.net/numpy/%{pkg_name}-%{version}%{?relc}.tar.gz
 Patch0:         name-f2py-executable-strictly.patch
 Patch1:         CVE-2014-1858-CVE-2014-1859.patch
+Patch2:         numpy-1.7.1.ppc64le.patch
 
 BuildRequires:  %{?scl_prefix}python2-devel lapack-devel %{?scl_prefix}python-setuptools gcc-gfortran atlas-devel %{?scl_prefix}python-nose
 Requires:       %{?scl_prefix}python-nose
@@ -49,6 +50,7 @@ This package includes a version of f2py that works properly with NumPy.
 %setup -q -n %{pkg_name}-%{version}%{?relc}
 %patch0 -p1
 %patch1 -p1
+%patch2 -p1
 
 # workaround for rhbz#849713
 # http://mail.scipy.org/pipermail/numpy-discussion/2012-July/063530.html
@@ -154,6 +156,9 @@ PYTHONPATH="%{buildroot}%{python_sitearch}" %{__python} -c "import numpy ; numpy
 %{python_sitearch}/%{pkg_name}/f2py
 
 %changelog
+* Thu May 10 2018 Yaakov Selkowitz <yselkowi@redhat.com> - 1:1.7.1-11
+- Fix build on ppc64le
+
 * Tue Feb 16 2016 Nikola Forró <nforro@redhat.com> - 1:1.7.1-10
 - Update shebangs to point to interpreter in collection, rhbz#1289563
 
